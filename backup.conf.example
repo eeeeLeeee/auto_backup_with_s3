@@ -1,0 +1,47 @@
+# Backup archive name prefix. Output format: BACKUP_NAME-yyyy-mm-dd.zip
+BACKUP_NAME="myapp"
+
+# Directories or files to include in the backup.
+SOURCE_DIRS=(
+  "/var/www/myapp/uploads"
+  "/etc/myapp"
+)
+
+# MySQL connection.
+MYSQL_HOST="127.0.0.1"
+MYSQL_PORT="3306"
+MYSQL_USER="backup_user"
+MYSQL_PASSWORD="change-me"
+
+# One or more databases.
+MYSQL_DATABASES=(
+  "myapp"
+)
+
+# S3 destination, for example:
+# s3://my-bucket/backups/myapp
+S3_URI="s3://your-bucket/backups"
+
+# Optional for third-party S3-compatible storage, for example:
+# S3_ENDPOINT_URL="https://s3.example.com"
+# AWS_ACCESS_KEY_ID="your-access-key"
+# AWS_SECRET_ACCESS_KEY="your-secret-key"
+# AWS_DEFAULT_REGION="us-east-1"
+# AWS_PROFILE="backup"
+# AWS_S3_CP_EXTRA_ARGS="--no-progress"
+# AWS_REQUEST_CHECKSUM_CALCULATION="when_required"
+# AWS_RESPONSE_CHECKSUM_VALIDATION="when_required"
+
+# Encryption password for the AES-256 zip archive.
+# Prefer using a long random value and storing this config with 0600 permissions.
+ZIP_PASSWORD="replace-with-a-long-random-secret"
+
+# Optional retention policy. Deletes remote backups in S3_URI older than this many days.
+# Leave empty or comment out to disable cleanup.
+RETENTION_DAYS=30
+
+# Optional local working directory.
+WORK_DIR="/tmp/backup-work"
+
+# Optional flags.
+# MYSQLDUMP_EXTRA_ARGS="--single-transaction --quick --hex-blob --routines --triggers --events"
